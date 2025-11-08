@@ -1,0 +1,51 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #f8f9fb, #e8ecf1);
+    color: #333;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 40px;
+    color: #2b2d42;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.note-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    padding: 20px 25px;
+    margin: 20px auto;
+    max-width: 600px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-left: 6px solid #5f7fff;
+
+}
+
+.note-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    cursor: pointer;
+}
+
+.note-name {
+    color: #222;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.note-descr {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
