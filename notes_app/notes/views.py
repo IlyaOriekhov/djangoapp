@@ -1,25 +1,16 @@
-from django.http import HttpResponse
 from django.shortcuts import render
-
-# Create your views here.
-def congrats(request):
-    return HttpResponse("Hello from Notes app.")
+from .models import Note, Category
 
 
-def notes_list(request):
-    notes = [
-        {
-            "title": "Morning run",
-            "description": "Morning sprint although 5-6km"
-        },{
-            "title": "Drink coffee",
-            "description": "Filter coffee or espresso"
-        },{
-            "title": "Make a work",
-            "description": "As best as possible"
-        },{
-            "title": "Make a hw",
-            "description": "Finish homework with Django"
-        },
-    ]
-    return render(request, "index.html", {"notes": notes})
+def note_list(request):
+    notes = Note.objects.all()
+    return render(request, 'note_list.html', {'notes': notes})
+
+
+def category_detail(request, category_id):
+    category = Category.objects.get(id=category_id)
+    notes = category.notes.all()
+    return render(request, 'category_detail.html', {
+        'category': category,
+        'notes': notes,
+    })
