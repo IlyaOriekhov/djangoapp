@@ -1,7 +1,11 @@
 from django.urls import path
-from .views import note_list, category_detail
+from .views import NoteCreateView, NoteDetailView, NoteUpdateView, NoteDeleteView, NoteListView
 
 urlpatterns = [
-    path('notes/', note_list, name='note_list'),
-    path('category/<int:category_id>/', category_detail, name='category_detail'),
+    path('', NoteListView.as_view(), name='note_list'),
+    path('notes/create/', NoteCreateView.as_view(), name='note_create'),
+    path('<int:pk>/', NoteDetailView.as_view(), name='note_detail'),
+    path('<int:pk>/edit/', NoteUpdateView.as_view(), name='note_edit'),
+    path('<int:pk>/delete/', NoteDeleteView.as_view(), name='note_delete'),
+
 ]

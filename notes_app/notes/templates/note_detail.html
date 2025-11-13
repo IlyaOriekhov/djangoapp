@@ -1,0 +1,10 @@
+<h2>{{ note.title }}</h2>
+
+<p>{{ note.text }}</p>
+
+<p>Category: {{ note.category.title }}</p>
+<p>Reminder: {{ note.reminder }}</p>
+
+<a href="{% url 'note_edit' note.pk %}">Edit</a> |
+<a href="{% url 'note_delete' note.pk %}">Delete</a> |
+<a href="{% url 'note_list' %}">Back to list</a>

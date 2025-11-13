@@ -1,32 +1,21 @@
-{% load static %}
+<h2>Notes</h2>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>My Notes</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-</head>
-<body>
-<h1>All Notes</h1>
+<form method="get">
+    <input type="text" name="category" placeholder="Filter by category">
+    <input type="datetime-local" name="reminder" placeholder="Before date">
+    <input type="text" name="search" placeholder="Search by title">
+    <button type="submit">Filter</button>
+</form>
 
-<div class="note-list">
-    {% for note in notes %}
-        <div class="note-card">
-            <h2>{{ note.title }}</h2>
-            <p>{{ note.text }}</p>
-            {% if note.reminder %}
-                <p class="reminder">Reminder: {{ note.reminder }}</p>
-            {% endif %}
-            <p class="category">
-                Category:
-                <a href="{% url 'category_detail' note.category.id %}">
-                    {{ note.category.title }}
-                </a>
-            </p>
-        </div>
-    {% endfor %}
-</div>
+<a href="{% url 'note_create' %}">+ Create Note</a>
 
-</body>
-</html>
+{% for note in notes %}
+    <p>
+        <a href="{% url 'note_detail' note.pk %}">
+            {{ note.title }}
+        </a>
+        ({{ note.category.title }})
+    </p>
+{% empty %}
+    <p>No notes found.</p>
+{% endfor %}

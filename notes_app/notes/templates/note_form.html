@@ -1,0 +1,10 @@
+<h2>{% if view.object %}Edit Note{% else %}Create Note{% endif %}</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'note_list' %}">Back to list</a>
