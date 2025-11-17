@@ -1,10 +1,47 @@
-<h2>{% if view.object %}Edit Note{% else %}Create Note{% endif %}</h2>
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Edit Note{% else %}Create Note{% endif %}{% endblock %}
 
-<form method="post">
+{% block content %}
+
+<h2 class="text-center mt-3">
+    {% if form.instance.pk %}Edit Note{% else %}Create Note{% endif %}
+</h2>
+
+<form method="post" class="mx-auto mt-4" style="max-width: 700px;">
     {% csrf_token %}
 
-    {{ form.as_p }}
-    <button type="submit">Save</button>
+    <div class="mb-3">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        {{ form.title.errors }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.text.label_tag }}
+        {{ form.text }}
+        {{ form.text.errors }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.reminder.label_tag }}
+        {{ form.reminder }}
+        {{ form.reminder.errors }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.category.label_tag }}
+        {{ form.category }}
+        {{ form.category.errors }}
+    </div>
+
+    <div class="d-flex justify-content-between">
+        <a href="{% url 'note_list' %}" class="btn btn-secondary">Back</a>
+
+        <button type="submit" class="btn btn-success">
+            {% if form.instance.pk %}Save{% else %}Create{% endif %}
+        </button>
+    </div>
+
 </form>
 
-<a href="{% url 'note_list' %}">Back to list</a>
+{% endblock %}

@@ -1,21 +1,89 @@
-<h2>Notes</h2>
+{% extends 'base.html' %}
+{% block title %}Notes{% endblock %}
 
-<form method="get">
-    <input type="text" name="category" placeholder="Filter by category">
-    <input type="datetime-local" name="reminder" placeholder="Before date">
-    <input type="text" name="search" placeholder="Search by title">
-    <button type="submit">Filter</button>
-</form>
+{% block content %}
+<h2 class="mb-4 text-center">Notes</h2>
 
-<a href="{% url 'note_create' %}">+ Create Note</a>
 
-{% for note in notes %}
-    <p>
-        <a href="{% url 'note_detail' note.pk %}">
-            {{ note.title }}
-        </a>
-        ({{ note.category.title }})
-    </p>
-{% empty %}
-    <p>No notes found.</p>
-{% endfor %}
+<div class="card shadow-sm p-3 mb-4">
+    <form method="get" class="row g-3 align-items-end">
+
+
+        <div class="col-md-4">
+            <label class="form-label">Search</label>
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Enter title"
+                value="{{ request.GET.search }}"
+            >
+        </div>
+
+
+        <div class="col-md-3">
+            <label class="form-label">Category</label>
+            <input
+                type="text"
+                name="category"
+                class="form-control"
+                placeholder="Category name"
+                value="{{ request.GET.category }}"
+            >
+        </div>
+
+
+        <div class="col-md-3">
+            <label class="form-label">Reminder before</label>
+            <input
+                type="date"
+                name="reminder"
+                class="form-control"
+                value="{{ request.GET.reminder }}"
+            >
+        </div>
+
+
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary">
+                Apply
+            </button>
+        </div>
+    </form>
+</div>
+
+
+<div class="row g-4">
+    {% for note in notes %}
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5 class="card-title">{{ note.title }}</h5>
+
+                    <p class="card-text text-muted">
+                        {{ note.text|truncatechars:100 }}
+                    </p>
+
+                    <p class="small text-secondary">
+                        Category: <strong>{{ note.category }}</strong><br>
+                        {% if note.reminder %}
+                            Reminder: {{ note.reminder }}
+                        {% endif %}
+                    </p>
+
+                    <a href="{% url 'note_detail' note.pk %}" class="btn btn-primary btn-sm">
+                        View Details
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    {% empty %}
+        <p class="text-center mt-4">No notes found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
