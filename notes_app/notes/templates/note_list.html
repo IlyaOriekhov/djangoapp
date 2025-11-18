@@ -2,88 +2,106 @@
 {% block title %}Notes{% endblock %}
 
 {% block content %}
-<h2 class="mb-4 text-center">Notes</h2>
 
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Notes</h2>
+
+    {% if user.is_authenticated %}
+        <div class="btn-group" role="group">
+            <a href="?view_mode=all" class="btn btn-sm btn-{% if view_mode == 'all' %}primary{% else %}outline-primary{% endif %}">
+                All
+            </a>
+            <a href="?view_mode=personal" class="btn btn-sm btn-{% if view_mode == 'personal' %}secondary{% else %}outline-secondary{% endif %}">
+                Personal
+            </a>
+            <a href="?view_mode=group" class="btn btn-sm btn-{% if view_mode == 'group' %}success{% else %}outline-success{% endif %}">
+                Group
+            </a>
+        </div>
+    {% endif %}
+</div>
 
 <div class="card shadow-sm p-3 mb-4">
     <form method="get" class="row g-3 align-items-end">
-
+        <input type="hidden" name="view_mode" value="{{ view_mode }}">
 
         <div class="col-md-4">
             <label class="form-label">Search</label>
-            <input
-                type="text"
-                name="search"
-                class="form-control"
-                placeholder="Enter title"
-                value="{{ request.GET.search }}"
-            >
+            <input type="text" name="search" class="form-control" placeholder="Enter the name" value="{{ request.GET.search }}">
         </div>
-
 
         <div class="col-md-3">
             <label class="form-label">Category</label>
-            <input
-                type="text"
-                name="category"
-                class="form-control"
-                placeholder="Category name"
-                value="{{ request.GET.category }}"
-            >
+            <input type="text" name="category" class="form-control" placeholder="Category name" value="{{ request.GET.category }}">
         </div>
-
 
         <div class="col-md-3">
-            <label class="form-label">Reminder before</label>
-            <input
-                type="date"
-                name="reminder"
-                class="form-control"
-                value="{{ request.GET.reminder }}"
-            >
+            <label class="form-label">Reminder to</label>
+            <input type="date" name="reminder" class="form-control" value="{{ request.GET.reminder }}">
         </div>
 
-
         <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-primary">
-                Apply
-            </button>
+            <button type="submit" class="btn btn-primary">Apply</button>
         </div>
     </form>
 </div>
-
 
 <div class="row g-4">
     {% for note in notes %}
         <div class="col-md-4">
             <div class="card shadow-sm h-100">
                 <div class="card-body">
-
-                    <h5 class="card-title">{{ note.title }}</h5>
+                    <h5 class="card-title">
+                        {{ note.title }}
+                        {% if note.group %}
+                            <span class="badge bg-success">{{ note.group.name }}</span>
+                        {% endif %}
+                    </h5>
 
                     <p class="card-text text-muted">
                         {{ note.text|truncatechars:100 }}
                     </p>
 
                     <p class="small text-secondary">
-                        Category: <strong>{{ note.category }}</strong><br>
+                        <strong>Author:</strong> {{ note.user.username }}<br>
+                        <strong>Category:</strong> {{ note.category }}<br>
                         {% if note.reminder %}
-                            Reminder: {{ note.reminder }}
+                            <strong>Review:</strong> {{ note.reminder|date:"d.m.Y" }}<br>
                         {% endif %}
                     </p>
 
                     <a href="{% url 'note_detail' note.pk %}" class="btn btn-primary btn-sm">
-                        View Details
+                        Review
                     </a>
-
                 </div>
             </div>
         </div>
 
     {% empty %}
-        <p class="text-center mt-4">No notes found.</p>
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                {% if view_mode == 'personal' %}
+                    You don't have any personal notes yet. Create your first note!
+                {% elif view_mode == 'group' %}
+                    You don't have any group notes yet.
+                    {% if user_groups.count > 0 %}
+                        Create a note for a group!
+                    {% else %}
+                        Join the group via the admin panel!
+                    {% endif %}
+                {% elif view_mode == 'my' %}
+                    You don't have any notes yet.
+                {% else %}
+                    There are no notes in the system yet.
+                    {% if user.is_authenticated %}
+                        Create your first note!
+                    {% else %}
+                        Log in to create a note.
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
     {% endfor %}
 </div>
 
 {% endblock %}
-
